@@ -4,32 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Namba Edit</title>
-<style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#fff;color:#000;text-align:center;padding-bottom:70px}
-.page{display:none}.show{display:block}
-.topbg{background:linear-gradient(135deg,#0a2a8a,#0ea5e9,#22d3ee);color:#fff;padding:20px 16px 30px;text-align:left}
-.toprow{display:flex;justify-content:space-between;align-items:center}
-.search{width:44px;height:44px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center}
-.cards{display:flex;gap:12px;margin-top:16px}
-.card{flex:1;background:#e0f2fe;color:#000;border-radius:18px;padding:24px 10px;font-weight:bold;border:none;font-size:16px;display:flex;flex-direction:column;align-items:center;gap:12px}
-.card svg{width:34px;height:34px;fill:none;stroke:#000;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding:20px 16px}
-.tool{border:2px solid #000;border-radius:18px;padding:20px 10px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:10px}
-.tool svg{width:32px;height:32px;fill:none;stroke:#000;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px;border-top:1px solid #ddd;z-index:10}
-.nav button{background:none;border:none;font-size:11px;font-weight:bold;color:#888;display:flex;flex-direction:column;align-items:center;gap:3px}
-.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-#editPage,#textPage,#exportPage{background:#000;color:#fff;min-height:100vh;padding-bottom:80px}
-.box{position:relative;width:92%;margin:auto;touch-action:none}
-video{width:100%;border-radius:18px;background:#222}
-#cap{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);font-size:28px;font-weight:900;color:transparent;text-align:center;width:90%;-webkit-text-stroke:2px #fff;line-height:1.3}
-#txt{color:#facc15;font-weight:bold;margin:12px;min-height:36px}
-select,input[type=range]{width:92%;padding:14px;margin:10px;border-radius:12px;border:none}
-.colors{display:flex;gap:12px;justify-content:center;margin:16px}
-.dot{width:38px;height:38px;border-radius:50%;border:3px solid #fff}
-.purple{background:transparent;color:#fff;padding:14px;border-radius:14px;border:2px solid #7c3aed;font-weight:bold;width:90%}
-</style>
+<link rel="stylesheet" href="main.css">
 </head>
 <body>
 
@@ -87,40 +62,6 @@ select,input[type=range]{width:92%;padding:14px;margin:10px;border-radius:12px;b
 <button onclick="go('exportPage')"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>Export</button>
 </div>
 
-<script>
-let words=[],capEl=document.getElementById('cap'),v=document.getElementById('v');
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');window.scrollTo(0,0)}
-document.getElementById('file').onchange=async e=>{
-let file=e.target.files[0];if(!file)return;
-v.src=URL.createObjectURL(file);v.pause();capEl.innerHTML='';words=[];go('editPage');
-document.getElementById('txt').innerText='⏳ Loading da...';
-try{
-if(!window.tr){let m=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');window.tr=await m.pipeline('automatic-speech-recognition','Xenova/whisper-tiny');}
-document.getElementById('txt').innerText='🎧 Padikuren da...';
-let ctx=new AudioContext({sampleRate:16000});
-let audio=await ctx.decodeAudioData(await file.arrayBuffer());
-let lang=document.getElementById('lang').value;
-let out=await window.tr(audio.getChannelData(0),{language:lang,task:'transcribe',chunk_length_s:30,stride_length_s:5,return_timestamps:'word'});
-words=out.chunks||[];
-document.getElementById('txt').innerText='✅ Ready da, ipo play pannu da';
-v.ontimeupdate=()=>{let t=v.currentTime,html='';words.forEach(x=>{if(x.timestamp[0]<=t){let end=x.timestamp[1]||x.timestamp[0]+0.6;let now=t<=end;html+=now?`<span style="color:transparent;-webkit-text-stroke:2px #facc15">${x.text}</span>`:`<span>${x.text}</span>`;}});capEl.innerHTML=html.toUpperCase();};
-}catch(err){document.getElementById('txt').innerText='❌ '+err.message}
-};
-let drag=false;
-capEl.addEventListener('touchstart',()=>drag=true);
-capEl.addEventListener('touchmove',e=>{if(!drag)return;e.preventDefault();let b=document.querySelector('.box').getBoundingClientRect();capEl.style.left=(e.touches[0].clientX-b.left-capEl.offsetWidth/2)+'px';capEl.style.top=(e.touches[0].clientY-b.top-15)+'px';capEl.style.transform='none';});
-capEl.addEventListener('touchend',()=>drag=false);
-async function exportVideo(){
-if(!v.src){alert('First video select pannu da');return}
-go('exportPage');
-let cv=document.getElementById('cv');cv.width=v.videoWidth||720;cv.height=v.videoHeight||1280;
-let cx=cv.getContext('2d');let stream=cv.captureStream(30);
-let rec=new MediaRecorder(stream,{mimeType:'video/webm'});let ch=[];
-rec.ondataavailable=e=>ch.push(e.data);
-rec.onstop=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:'video/webm'}));a.download='namba-edit.webm';a.click();};
-rec.start();v.currentTime=0;await v.play();
-let iv=setInterval(()=>{cx.drawImage(v,0,0,cv.width,cv.height);cx.font='900 '+(capEl.style.fontSize||'28px')+' Arial';cx.textAlign='center';cx.lineWidth=5;cx.strokeStyle='#fff';cx.strokeText(capEl.innerText,cv.width/2,cv.height*0.85,cv.width*0.9);if(v.ended){clearInterval(iv);rec.stop();}},33);
-}
-</script>
+<script src="main.js"></script>
 </body>
 </html>
