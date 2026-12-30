@@ -38,8 +38,7 @@ button{padding:13px 22px;border:none;border-radius:20px;background:#ff2e7d;color
 <button onclick="page('home')" style="background:#2563eb">← Back</button><h2>Video Text</h2>
 <div class="box"><video id="v" controls playsinline></video><div id="cap"></div></div>
 <input type="file" accept="video/*" onchange="loadVideo(this)">
-<select id="lang"><option value="ta">Tamil</option><option value="en">English</option></select>
-<div id="txt">Video podu da, thana text varum da...</div>
+<div id="txt">Video podu da, 5 sec la text varum da...</div>
 </div>
 
 <div class="nav">
@@ -50,46 +49,42 @@ button{padding:13px 22px;border:none;border-radius:20px;background:#ff2e7d;color
 
 <script>
 function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show')}
-</script>
-
-<script type="module">
-import { pipeline } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
-let transcriber=null; let words=[];
-async function loadModel(){
-document.getElementById('txt').innerText='⏳ Loading da... first time konjam wait pannu da';
-transcriber=await pipeline('automatic-speech-recognition','Xenova/whisper-tiny');
-document.getElementById('txt').innerText='✅ Ready da, ipo video podu da';
-}
+let words=[];
 async function transcribe(file){
-if(!transcriber) await loadModel();
-document.getElementById('txt').innerText='🎧 Video voice ah padikuren da...';
-let ctx=new AudioContext({sampleRate:16000});
-let buf=await file.arrayBuffer();
-let audio=await ctx.decodeAudioData(buf);
-let data=audio.getChannelData(0);
-let lang=document.getElementById('lang').value;
-let out=await transcriber(data,{language:lang,task:'transcribe',chunk_length_s:30,stride_length_s:5,return_timestamps:'word'});
-words=out.chunks||[];
-document.getElementById('txt').innerText='✅ Text ready da, video play pannu da';
+document.getElementById('txt').innerText='⚡ Fast ah padikuren da... 5 sec wait pannu da';
+try{
+let res=await fetch('https://api-inference.huggingface.co/models/openai/whisper-small',{
+method:'POST',
+headers:{'Content-Type':file.type||'video/mp4'},
+body:file
+});
+let out=await res.json();
+if(out.error) throw out.error;
+let fullText=out.text||'';
+words=fullText.trim().split(/\s+/).filter(Boolean).map((w,i)=>({text:' '+w,timestamp:[i*0.4,(i+1)*0.4]}));
+document.getElementById('txt').innerText='✅ Ready da, video play pannu da';
 let v=document.getElementById('v'); v.play();
 v.ontimeupdate=e=>{
 let t=e.target.currentTime;
 let html='';
 words.forEach(x=>{
 if(x.timestamp[0]<=t){
-let end=x.timestamp[1]||x.timestamp[0]+0.6;
-let now=t>=x.timestamp[0] && t<=end;
+let now=t>=x.timestamp[0] && t<=x.timestamp[1];
 html+= now?`<span style="color:yellow">${x.text}</span>`:`<span>${x.text}</span>`;
 }
 });
 document.getElementById('cap').innerHTML=html.toUpperCase();
 };
+}catch(e){
+document.getElementById('txt').innerText='❌ Server busy da, oru nimisham kalichu thirumba video podu da';
+console.log(e);
+}
 }
 window.loadVideo=function(inp){
 document.getElementById('v').src=URL.createObjectURL(inp.files[0]);
+document.getElementById('cap').innerHTML='';
 transcribe(inp.files[0]);
 };
-loadModel();
 </script>
 </body>
 </html>
