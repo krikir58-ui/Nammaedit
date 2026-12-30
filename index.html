@@ -16,8 +16,8 @@ h1{margin:15px}h1 span{color:#ff2e7d}
 svg{width:26px;height:26px;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .box{position:relative;width:92%;margin:auto}
 video{width:100%;border-radius:20px;background:#222}
-#cap{position:absolute;bottom:55px;left:0;width:100%;font-size:26px;font-weight:900;color:#fff;text-shadow:2px 2px 5px #000}
-#txt{font-size:20px;font-weight:bold;color:yellow;margin:15px;min-height:50px}
+#cap{position:absolute;bottom:55px;left:0;width:100%;font-size:26px;font-weight:900;color:#fff;text-shadow:2px 2px 5px #000;padding:0 10px}
+#txt{font-size:18px;font-weight:bold;color:yellow;margin:15px;min-height:50px}
 select,input{width:92%;padding:13px;margin:8px;border-radius:12px;border:none}
 button{padding:13px 22px;border:none;border-radius:20px;background:#ff2e7d;color:#fff;font-weight:bold;margin:5px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #333}
@@ -38,10 +38,7 @@ button{padding:13px 22px;border:none;border-radius:20px;background:#ff2e7d;color
 <button onclick="page('home')" style="background:#2563eb">← Back</button><h2>Video Text</h2>
 <div class="box"><video id="v" controls playsinline></video><div id="cap"></div></div>
 <input type="file" accept="video/*" onchange="loadVideo(this)">
-<select id="lang"><option value="ta-IN">Tamil</option><option value="en-US">English</option></select>
-<div id="txt">Video podu da, apram Voice Edu thodu da...</div>
-<button onclick="eduVoice()" style="background:#16a34a">🔊 Video Voice Edu</button>
-<button onclick="stopRec()">Stop</button>
+<div id="txt">Video podu da, thana text varum da...</div>
 </div>
 
 <div class="nav">
@@ -52,18 +49,38 @@ button{padding:13px 22px;border:none;border-radius:20px;background:#ff2e7d;color
 
 <script>
 function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show')}
-let rec;
-function loadVideo(inp){document.getElementById('v').src=URL.createObjectURL(inp.files[0]);document.getElementById('cap').innerText='';document.getElementById('txt').innerText='Ipo Video Voice Edu thodu da'}
-function eduVoice(){
-let v=document.getElementById('v');v.volume=1;v.play();
-let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!SR){alert('Chrome la open pannu da');return}
-rec=new SR();rec.lang=document.getElementById('lang').value;rec.continuous=true;rec.interimResults=false;
-rec.onresult=e=>{let t=e.results[e.results.length-1][0].transcript;document.getElementById('txt').innerText=t;document.getElementById('cap').innerText=t.toUpperCase()};
-rec.onstart=()=>{document.getElementById('txt').innerText='🎤 Ketkuren da... konjam volume ah kooda vechidu da'};
-rec.start();
+</script>
+
+<script type="module">
+import { pipeline } from 'https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2';
+let transcriber=null; let words=[];
+async function loadModel(){
+document.getElementById('txt').innerText='⏳ Loading da... first time konjam wait pannu da';
+transcriber=await pipeline('automatic-speech-recognition','Xenova/whisper-tiny');
+document.getElementById('txt').innerText='✅ Ready da, ipo video podu da';
 }
-function stopRec(){if(rec)rec.stop()}
+async function transcribe(file){
+if(!transcriber) await loadModel();
+document.getElementById('txt').innerText='🎧 Video voice ah padikuren da...';
+let ctx=new AudioContext({sampleRate:16000});
+let buf=await file.arrayBuffer();
+let audio=await ctx.decodeAudioData(buf);
+let data=audio.getChannelData(0);
+let out=await transcriber(data,{chunk_length_s:30,stride_length_s:5,return_timestamps:'word'});
+words=out.chunks||[];
+document.getElementById('txt').innerText='✅ Text ready da, video play pannu da';
+let v=document.getElementById('v'); v.play();
+v.ontimeupdate=e=>{
+let t=e.target.currentTime;
+let w=words.filter(x=>x.timestamp[0]<=t && x.timestamp[1]>=t);
+if(w.length) document.getElementById('cap').innerText=w.map(x=>x.text).join(' ').trim().toUpperCase();
+};
+}
+window.loadVideo=function(inp){
+document.getElementById('v').src=URL.createObjectURL(inp.files[0]);
+transcribe(inp.files[0]);
+};
+loadModel();
 </script>
 </body>
 </html>
