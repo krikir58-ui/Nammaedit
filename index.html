@@ -3,94 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NammaEdit</title>
+<title>Namba Edit</title>
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#000;color:#fff;text-align:center;padding-bottom:90px}
-h1{margin:15px}h1 span{color:#ff2e7d}
-.page{display:none}.show{display:block}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;padding:16px;text-align:center}
-.item{background:#111;padding:14px 4px;border-radius:16px;border:1px solid #333;cursor:pointer}
-.ic{width:48px;height:48px;margin:auto;border-radius:14px;display:flex;align-items:center;justify-content:center}
-.item p{font-size:11px;font-weight:bold;margin:6px 0 0;color:#fff}
-svg{width:26px;height:26px;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.box{position:relative;width:92%;margin:auto}
-video{width:100%;border-radius:20px;background:#222}
-#cap{position:absolute;bottom:14px;left:4%;width:92%;font-size:22px;font-weight:900;color:#fff;line-height:1.35;padding:0 6px;-webkit-text-stroke:1.2px #000;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
-#txt{font-size:17px;font-weight:bold;color:yellow;margin:15px;min-height:44px}
-select,input{width:92%;padding:13px;margin:8px;border-radius:12px;border:none;font-weight:bold}
-button{padding:13px 22px;border:none;border-radius:20px;background:#ff2e7d;color:#fff;font-weight:bold;margin:5px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #333}
-.nav button{background:none;border:none;color:#fff;font-size:11px;font-weight:bold;display:flex;flex-direction:column;align-items:center}
+body{margin:0;background:#000;color:#fff;text-align:center;padding-bottom:20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px}
+.logo{font-size:22px;font-weight:900}.logo span{color:#8b5cf6}
+.btn{background:#fff;color:#000;padding:14px;border-radius:14px;font-weight:bold;width:90%;margin:10px auto;display:block;border:none}
+.purple{background:#7c3aed;color:#fff;padding:12px 20px;border-radius:12px;border:none;font-weight:bold}
+.box{position:relative;width:92%;margin:auto;touch-action:none}
+video{width:100%;border-radius:18px;background:#222}
+#cap{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);font-size:24px;font-weight:900;color:#fff;text-align:center;width:90%;cursor:grab;-webkit-text-stroke:1.2px #000;text-shadow:2px 2px 0 #000;padding:4px;line-height:1.3}
+#txt{color:#facc15;font-weight:bold;margin:10px;min-height:36px}
+select,input[type=range]{width:92%;padding:12px;margin:8px;border-radius:12px;border:none}
+.colors{display:flex;gap:10px;justify-content:center;margin:10px}
+.dot{width:34px;height:34px;border-radius:50%;border:3px solid #333;cursor:pointer}
 </style>
 </head>
 <body>
-<div id="home" class="page show">
-<h1>Namma<span>Edit</span></h1><p>Video potu, Text vaikkalam da</p>
-<div class="grid">
-<div class="item" onclick="page('videoPage')"><div class="ic" style="background:#ffe4e6"><svg viewBox="0 0 24 24" stroke="#ff2e7d"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg></div><p>Video Text</p></div>
-<div class="item" onclick="page('videoPage')"><div class="ic" style="background:#e0f2fe"><svg viewBox="0 0 24 24" stroke="#2563eb"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div><p>Photo Edit</p></div>
-<div class="item" onclick="page('videoPage')"><div class="ic" style="background:#fef3c7"><svg viewBox="0 0 24 24" stroke="#d97706"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><p>Reels</p></div>
-<div class="item" onclick="page('videoPage')"><div class="ic" style="background:#dcfce7"><svg viewBox="0 0 24 24" stroke="#16a34a"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></div><p>Tamil Text</p></div>
-</div></div>
+<div class="top"><div class="logo">▶ Namba <span>Edit</span></div><button class="purple" onclick="exportVideo()">Export</button></div>
+<h2>Create Something Amazing</h2><p style="color:#aaa">Edit your videos with AI</p>
+<button class="btn" onclick="document.getElementById('file').click()">🖼️ Select Video</button>
+<button class="btn" style="background:#222;color:#fff" onclick="document.getElementById('file').click()">📁 Gallery</button>
 
-<div id="videoPage" class="page">
-<button onclick="page('home')" style="background:#2563eb">← Back</button><h2>Video Text</h2>
 <div class="box"><video id="v" controls playsinline></video><div id="cap"></div></div>
-<input type="file" accept="video/*" onchange="loadVideo(this)">
+<input type="file" id="file" accept="video/*" style="display:none">
 <select id="lang">
-<option value="ta">Tamil</option>
-<option value="en">English</option>
-<option value="hi">Hindi</option>
-<option value="te">Telugu</option>
-<option value="ml">Malayalam</option>
-<option value="kn">Kannada</option>
+<option value="ta">Tamil</option><option value="en">English</option><option value="hi">Hindi</option><option value="te">Telugu</option><option value="ml">Malayalam</option><option value="kn">Kannada</option>
 </select>
-<div id="txt">Video podu da...</div>
+<div id="txt">Video select pannu da...</div>
+<p>Text Size</p>
+<input type="range" min="14" max="42" value="24" oninput="capEl.style.fontSize=this.value+'px'">
+<div class="colors">
+<div class="dot" style="background:#fff" onclick="capEl.style.color='#fff'"></div>
+<div class="dot" style="background:#facc15" onclick="capEl.style.color='#facc15'"></div>
+<div class="dot" style="background:#ef4444" onclick="capEl.style.color='#ef4444'"></div>
+<div class="dot" style="background:#ec4899" onclick="capEl.style.color='#ec4899'"></div>
+<div class="dot" style="background:#22c55e" onclick="capEl.style.color='#22c55e'"></div>
 </div>
-
-<div class="nav">
-<button onclick="page('home')"><svg viewBox="0 0 24 24" stroke="currentColor"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</button>
-<button onclick="page('videoPage')"><svg viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>Search</button>
-<button onclick="page('videoPage')"><svg viewBox="0 0 24 24" stroke="#ff2e7d"><path d="M12 5v14M5 12h14"/></svg>Edit</button>
-</div>
+<p style="color:#aaa;font-size:13px">Text ah finger la drag panni nagaathu da</p>
+<button class="purple" onclick="exportVideo()" style="width:90%">Export Video</button>
+<canvas id="cv" style="display:none"></canvas>
 
 <script>
-function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show')}
-let words=[];
-window.loadVideo=async function(inp){
-let file=inp.files[0]; if(!file) return;
-let v=document.getElementById('v');
-v.src=URL.createObjectURL(file); v.pause();
-document.getElementById('cap').innerHTML=''; words=[];
-let lang=document.getElementById('lang').value;
+let words=[],capEl=document.getElementById('cap'),v=document.getElementById('v');
+document.getElementById('file').onchange=async e=>{
+let file=e.target.files[0];if(!file)return;
+v.src=URL.createObjectURL(file);v.pause();capEl.innerHTML='';words=[];
 document.getElementById('txt').innerText='⏳ Loading da...';
 try{
-if(!window.tr){
-let m=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
-window.tr=await m.pipeline('automatic-speech-recognition','Xenova/whisper-tiny');
-}
-document.getElementById('txt').innerText='🎧 Padikuren da... video play aagadhu da';
+if(!window.tr){let m=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');window.tr=await m.pipeline('automatic-speech-recognition','Xenova/whisper-tiny');}
+document.getElementById('txt').innerText='🎧 Padikuren da...';
 let ctx=new AudioContext({sampleRate:16000});
 let audio=await ctx.decodeAudioData(await file.arrayBuffer());
-let full=audio.getChannelData(0);
-let out=await window.tr(full,{language:lang,task:'transcribe',chunk_length_s:30,stride_length_s:5,return_timestamps:'word'});
+let lang=document.getElementById('lang').value;
+let out=await window.tr(audio.getChannelData(0),{language:lang,task:'transcribe',chunk_length_s:30,stride_length_s:5,return_timestamps:'word'});
 words=out.chunks||[];
-document.getElementById('txt').innerText='✅ Text ready da, ipo video play pannu da';
-v.ontimeupdate=e=>{
-let t=e.target.currentTime; let html='';
-words.forEach(x=>{
-if(x.timestamp[0]<=t){
-let end=x.timestamp[1]||x.timestamp[0]+0.6;
-let now=t>=x.timestamp[0] && t<=end;
-html+= now?`<span style="color:yellow">${x.text}</span>`:`<span>${x.text}</span>`;
-}});
-document.getElementById('cap').innerHTML=html.toUpperCase();
+document.getElementById('txt').innerText='✅ Ready da, ipo play pannu da';
+v.ontimeupdate=()=>{let t=v.currentTime,html='';words.forEach(x=>{if(x.timestamp[0]<=t){let end=x.timestamp[1]||x.timestamp[0]+0.6;let now=t<=end;html+=now?`<span style="color:#facc15">${x.text}</span>`:`<span>${x.text}</span>`;}});capEl.innerHTML=html.toUpperCase();};
+}catch(err){document.getElementById('txt').innerText='❌ '+err.message}
 };
-}catch(e){
-document.getElementById('txt').innerText='❌ Error da: '+e.message;
+let drag=false;
+capEl.addEventListener('touchstart',()=>drag=true);
+capEl.addEventListener('touchmove',e=>{if(!drag)return;e.preventDefault();let b=document.querySelector('.box').getBoundingClientRect();capEl.style.left=(e.touches[0].clientX-b.left-capEl.offsetWidth/2)+'px';capEl.style.top=(e.touches[0].clientY-b.top-15)+'px';capEl.style.transform='none';});
+capEl.addEventListener('touchend',()=>drag=false);
+async function exportVideo(){
+if(!v.src){alert('First video select pannu da');return}
+let cv=document.getElementById('cv');cv.width=v.videoWidth||720;cv.height=v.videoHeight||1280;
+let cx=cv.getContext('2d');let stream=cv.captureStream(30);
+let rec=new MediaRecorder(stream,{mimeType:'video/webm'});let ch=[];
+rec.ondataavailable=e=>ch.push(e.data);
+rec.onstop=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:'video/webm'}));a.download='namba-edit.webm';a.click();document.getElementById('txt').innerText='✅ Export mudinjiduchu da';};
+rec.start();v.currentTime=0;await v.play();
+let iv=setInterval(()=>{cx.drawImage(v,0,0,cv.width,cv.height);cx.font='900 '+(capEl.style.fontSize||'24px')+' Arial';cx.textAlign='center';cx.lineWidth=6;cx.strokeStyle='#000';cx.fillStyle=capEl.style.color||'#fff';cx.strokeText(capEl.innerText,cv.width/2,cv.height*0.85,cv.width*0.9);cx.fillText(capEl.innerText,cv.width/2,cv.height*0.85,cv.width*0.9);if(v.ended){clearInterval(iv);rec.stop();}},33);
 }
-};
 </script>
 </body>
 </html>
