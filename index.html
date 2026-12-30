@@ -25,29 +25,22 @@ button{padding:13px 22px;border:none;border-radius:20px;background:#ff2e7d;color
 </style>
 </head>
 <body>
-
 <div id="home" class="page show">
-<h1>Namma<span>Edit</span></h1>
-<p>Video potu, Text vaikkalam da</p>
+<h1>Namma<span>Edit</span></h1><p>Video potu, Text vaikkalam da</p>
 <div class="grid">
 <div class="item" onclick="page('videoPage')"><div class="ic" style="background:#ffe4e6"><svg viewBox="0 0 24 24" stroke="#ff2e7d"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg></div><p>Video Text</p></div>
 <div class="item" onclick="page('videoPage')"><div class="ic" style="background:#e0f2fe"><svg viewBox="0 0 24 24" stroke="#2563eb"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></div><p>Photo Edit</p></div>
 <div class="item" onclick="page('videoPage')"><div class="ic" style="background:#fef3c7"><svg viewBox="0 0 24 24" stroke="#d97706"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg></div><p>Reels</p></div>
 <div class="item" onclick="page('videoPage')"><div class="ic" style="background:#dcfce7"><svg viewBox="0 0 24 24" stroke="#16a34a"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg></div><p>Tamil Text</p></div>
-</div>
-</div>
+</div></div>
 
 <div id="videoPage" class="page">
-<button onclick="page('home')" style="background:#2563eb">← Back</button>
-<h2>Video Text</h2>
-<div class="box">
-<video id="v" controls playsinline></video>
-<div id="cap">BRO BRO SKIP</div>
-</div>
-<input type="file" accept="video/*" onchange="autoStart(this)">
-<select id="lang"><option value="ta-IN">Tamil</option><option value="en-US">English</option><option value="">Auto - Rendu</option></select>
-<div id="txt">Video podu da, thana text varum da...</div>
-<button onclick="start()">🎤 Pesu</button>
+<button onclick="page('home')" style="background:#2563eb">← Back</button><h2>Video Text</h2>
+<div class="box"><video id="v" controls playsinline></video><div id="cap"></div></div>
+<input type="file" accept="video/*" onchange="loadVideo(this)">
+<select id="lang"><option value="ta-IN">Tamil</option><option value="en-US">English</option></select>
+<div id="txt">Video podu da, apram Voice Edu thodu da...</div>
+<button onclick="eduVoice()" style="background:#16a34a">🔊 Video Voice Edu</button>
 <button onclick="stopRec()">Stop</button>
 </div>
 
@@ -60,20 +53,14 @@ button{padding:13px 22px;border:none;border-radius:20px;background:#ff2e7d;color
 <script>
 function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show')}
 let rec;
-function autoStart(inp){
-document.getElementById('v').src=URL.createObjectURL(inp.files[0]);
-document.getElementById('v').play();
-start();
-}
-function start(){
+function loadVideo(inp){document.getElementById('v').src=URL.createObjectURL(inp.files[0]);document.getElementById('cap').innerText='';document.getElementById('txt').innerText='Ipo Video Voice Edu thodu da'}
+function eduVoice(){
+let v=document.getElementById('v');v.volume=1;v.play();
 let SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 if(!SR){alert('Chrome la open pannu da');return}
 rec=new SR();rec.lang=document.getElementById('lang').value;rec.continuous=true;rec.interimResults=false;
-rec.onresult=e=>{
-let t=e.results[e.results.length-1][0].transcript;
-document.getElementById('txt').innerText=t;
-document.getElementById('cap').innerText=t.toUpperCase();
-};
+rec.onresult=e=>{let t=e.results[e.results.length-1][0].transcript;document.getElementById('txt').innerText=t;document.getElementById('cap').innerText=t.toUpperCase()};
+rec.onstart=()=>{document.getElementById('txt').innerText='🎤 Ketkuren da... konjam volume ah kooda vechidu da'};
 rec.start();
 }
 function stopRec(){if(rec)rec.stop()}
