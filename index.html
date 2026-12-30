@@ -6,73 +6,100 @@
 <title>Namba Edit</title>
 <style>
 *{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#000;color:#fff;text-align:center;padding-bottom:80px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:16px}
-.logo{font-size:22px;font-weight:900}.logo span{color:#8b5cf6}
-.btn{background:#fff;color:#000;padding:16px;border-radius:16px;font-weight:bold;width:90%;margin:12px auto;display:block;border:none;font-size:16px}
-.dark{background:#222;color:#fff}
-.purple{background:#7c3aed;color:#fff;padding:14px;border-radius:14px;border:none;font-weight:bold;width:90%}
+body{margin:0;background:#fff;color:#000;text-align:center;padding-bottom:70px}
 .page{display:none}.show{display:block}
+.topbg{background:linear-gradient(135deg,#0a2a8a,#0ea5e9,#22d3ee);color:#fff;padding:20px 16px 30px;text-align:left}
+.toprow{display:flex;justify-content:space-between;align-items:center}
+.search{width:44px;height:44px;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.cards{display:flex;gap:12px;margin-top:16px}
+.card{flex:1;background:#e0f2fe;color:#000;border-radius:18px;padding:22px 10px;font-weight:bold;border:none;font-size:16px}
+.recent{display:flex;gap:10px;padding:14px 16px;overflow:hidden}
+.thumb{width:82px;height:82px;border:2px solid #000;border-radius:14px;display:flex;align-items:flex-end;padding:8px;font-size:12px;flex-shrink:0;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:16px}
+.tool{font-size:13px;font-weight:bold;display:flex;flex-direction:column;align-items:center;gap:6px}
+.tool svg{width:32px;height:32px;fill:none;stroke:#000;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:8px;border-top:1px solid #ddd;z-index:10}
+.nav button{background:none;border:none;font-size:11px;font-weight:bold;color:#888;display:flex;flex-direction:column;align-items:center;gap:3px}
+.nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#editPage,#textPage,#exportPage{background:#000;color:#fff;min-height:100vh;padding-bottom:80px}
 .box{position:relative;width:92%;margin:auto;touch-action:none}
 video{width:100%;border-radius:18px;background:#222}
-#cap{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);font-size:24px;font-weight:900;color:#fff;text-align:center;width:90%;-webkit-text-stroke:1.2px #000;text-shadow:2px 2px 0 #000;line-height:1.3}
+#cap{position:absolute;left:50%;top:70%;transform:translate(-50%,-50%);font-size:28px;font-weight:900;color:transparent;text-align:center;width:90%;-webkit-text-stroke:2px #fff;line-height:1.3;letter-spacing:1px}
 #txt{color:#facc15;font-weight:bold;margin:12px;min-height:36px}
-select,input[type=range]{width:92%;padding:14px;margin:10px;border-radius:12px;border:none;font-size:16px}
+select,input[type=range]{width:92%;padding:14px;margin:10px;border-radius:12px;border:none}
 .colors{display:flex;gap:12px;justify-content:center;margin:16px}
-.dot{width:38px;height:38px;border-radius:50%;border:3px solid #333}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#111;display:flex;justify-content:space-around;padding:10px;border-top:1px solid #333}
-.nav button{background:none;border:none;color:#fff;font-size:12px;font-weight:bold}
+.dot{width:38px;height:38px;border-radius:50%;border:3px solid #fff;background:transparent}
+.purple{background:transparent;color:#fff;padding:14px;border-radius:14px;border:2px solid #7c3aed;font-weight:bold;width:90%}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">▶ Namba <span>Edit</span></div><button style="background:#7c3aed;color:#fff;padding:10px 18px;border:none;border-radius:12px;font-weight:bold" onclick="go('exportPage')">Export</button></div>
 
 <div id="homePage" class="page show">
-<h1>Create Something Amazing</h1><p style="color:#aaa">Edit your videos with AI</p>
-<button class="btn" onclick="document.getElementById('file').click()">🖼️ Select Video</button>
-<button class="btn dark" onclick="document.getElementById('file').click()">📁 Gallery</button>
+<div class="topbg">
+<div class="toprow"><span>Import</span><div class="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div></div>
+<p style="margin-top:50px;font-weight:bold">Video create</p>
+<h1 style="margin:4px 0">Get started ›</h1>
+<div class="cards">
+<button class="card" onclick="document.getElementById('file').click()"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg><br><br>New video</button>
+<button class="card" onclick="document.getElementById('file').click()"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><br><br>Edit photo</button>
+</div>
+</div>
+<div class="recent"><div class="thumb">1228-02</div><div class="thumb">1228-01</div><div class="thumb">↻</div><div class="thumb">1227-03</div></div>
+<div class="grid">
+<div class="tool" onclick="go('editPage')"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="M17 10l5-3v10l-5-3"/></svg>AutoCut</div>
+<div class="tool"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></svg>Retouch</div>
+<div class="tool"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 18h.01"/></svg>AI generator</div>
+<div class="tool"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Photo tools</div>
+<div class="tool"><svg viewBox="0 0 24 24"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>Shoot and record</div>
+<div class="tool"><svg viewBox="0 0 24 24"><path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M15 9h0M17.8 6.2L19 5M12 13l7 7M5 11l4.5-4.5"/></svg>Auto enhance</div>
+<div class="tool"><svg viewBox="0 0 24 24"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>Cover maker</div>
+<div class="tool" onclick="go('editPage')"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 15h4M13 15h4M7 11h7"/></svg>Auto captions</div>
+<div class="tool"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>AI clipper</div>
+</div>
 </div>
 
 <div id="editPage" class="page">
-<h2>Edit</h2>
+<h2 style="padding-top:16px">Edit</h2>
 <div class="box"><video id="v" controls playsinline></video><div id="cap"></div></div>
 <div id="txt">Video select pannu da...</div>
 <p style="color:#aaa;font-size:13px">Text ah drag panni nagaathu da</p>
 </div>
 
 <div id="textPage" class="page">
-<h2>Text Style</h2><p>Language</p>
+<h2 style="padding-top:16px">Text Style</h2><p>Language</p>
 <select id="lang"><option value="ta">Tamil</option><option value="en">English</option><option value="hi">Hindi</option><option value="te">Telugu</option><option value="ml">Malayalam</option><option value="kn">Kannada</option></select>
 <p>Text Size</p>
-<input type="range" min="14" max="42" value="24" oninput="capEl.style.fontSize=this.value+'px'">
-<p>Text Color</p>
+<input type="range" min="14" max="42" value="28" oninput="capEl.style.fontSize=this.value+'px'">
+<p>Outline Color</p>
 <div class="colors">
-<div class="dot" style="background:#fff" onclick="capEl.style.color='#fff'"></div>
-<div class="dot" style="background:#facc15" onclick="capEl.style.color='#facc15'"></div>
-<div class="dot" style="background:#ef4444" onclick="capEl.style.color='#ef4444'"></div>
-<div class="dot" style="background:#ec4899" onclick="capEl.style.color='#ec4899'"></div>
-<div class="dot" style="background:#22c55e" onclick="capEl.style.color='#22c55e'"></div>
+<div class="dot" onclick="capEl.style.webkitTextStrokeColor='#fff'"></div>
+<div class="dot" onclick="capEl.style.webkitTextStrokeColor='#facc15'"></div>
+<div class="dot" onclick="capEl.style.webkitTextStrokeColor='#ef4444'"></div>
+<div class="dot" onclick="capEl.style.webkitTextStrokeColor='#ec4899'"></div>
+<div class="dot" onclick="capEl.style.webkitTextStrokeColor='#22c55e'"></div>
 </div>
 </div>
 
 <div id="exportPage" class="page">
-<h2>Export</h2><p style="color:#aaa">Caption oda video save aagum da</p><br>
-<button class="purple" onclick="exportVideo()">🎬 Export Video</button>
+<h2 style="padding-top:16px">Export</h2><br>
+<button class="purple" onclick="exportVideo()">Export Video</button>
 </div>
 
 <input type="file" id="file" accept="video/*" style="display:none">
 <canvas id="cv" style="display:none"></canvas>
 
 <div class="nav">
-<button onclick="go('homePage')">🏠<br>Home</button>
-<button onclick="go('editPage')">✂️<br>Edit</button>
-<button onclick="go('textPage')">T<br>Text</button>
-<button onclick="go('exportPage')">⬆️<br>Export</button>
+<button onclick="go('homePage')"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12"/></svg>Edit</button>
+<button onclick="go('textPage')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>Templates</button>
+<button onclick="go('editPage')"><svg viewBox="0 0 24 24"><path d="M12 3l1.9 5.8L20 10l-6.1 1.2L12 17l-1.9-5.8L4 10l6.1-1.2z"/></svg>AI Lab</button>
+<button onclick="go('exportPage')"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>Projects</button>
+<button><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Inbox</button>
+<button><svg viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Me</button>
 </div>
 
 <script>
 let words=[],capEl=document.getElementById('cap'),v=document.getElementById('v');
-function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show')}
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show');window.scrollTo(0,0)}
 document.getElementById('file').onchange=async e=>{
 let file=e.target.files[0];if(!file)return;
 v.src=URL.createObjectURL(file);v.pause();capEl.innerHTML='';words=[];go('editPage');
@@ -86,7 +113,7 @@ let lang=document.getElementById('lang').value;
 let out=await window.tr(audio.getChannelData(0),{language:lang,task:'transcribe',chunk_length_s:30,stride_length_s:5,return_timestamps:'word'});
 words=out.chunks||[];
 document.getElementById('txt').innerText='✅ Ready da, ipo play pannu da';
-v.ontimeupdate=()=>{let t=v.currentTime,html='';words.forEach(x=>{if(x.timestamp[0]<=t){let end=x.timestamp[1]||x.timestamp[0]+0.6;let now=t<=end;html+=now?`<span style="color:#facc15">${x.text}</span>`:`<span>${x.text}</span>`;}});capEl.innerHTML=html.toUpperCase();};
+v.ontimeupdate=()=>{let t=v.currentTime,html='';words.forEach(x=>{if(x.timestamp[0]<=t){let end=x.timestamp[1]||x.timestamp[0]+0.6;let now=t<=end;html+=now?`<span style="color:transparent;-webkit-text-stroke:2px #facc15">${x.text}</span>`:`<span>${x.text}</span>`;}});capEl.innerHTML=html.toUpperCase();};
 }catch(err){document.getElementById('txt').innerText='❌ '+err.message}
 };
 let drag=false;
@@ -102,7 +129,7 @@ let rec=new MediaRecorder(stream,{mimeType:'video/webm'});let ch=[];
 rec.ondataavailable=e=>ch.push(e.data);
 rec.onstop=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(ch,{type:'video/webm'}));a.download='namba-edit.webm';a.click();};
 rec.start();v.currentTime=0;await v.play();
-let iv=setInterval(()=>{cx.drawImage(v,0,0,cv.width,cv.height);cx.font='900 '+(capEl.style.fontSize||'24px')+' Arial';cx.textAlign='center';cx.lineWidth=6;cx.strokeStyle='#000';cx.fillStyle=capEl.style.color||'#fff';cx.strokeText(capEl.innerText,cv.width/2,cv.height*0.85,cv.width*0.9);cx.fillText(capEl.innerText,cv.width/2,cv.height*0.85,cv.width*0.9);if(v.ended){clearInterval(iv);rec.stop();}},33);
+let iv=setInterval(()=>{cx.drawImage(v,0,0,cv.width,cv.height);cx.font='900 '+(capEl.style.fontSize||'28px')+' Arial';cx.textAlign='center';cx.lineWidth=5;cx.strokeStyle='#fff';cx.strokeText(capEl.innerText,cv.width/2,cv.height*0.85,cv.width*0.9);if(v.ended){clearInterval(iv);rec.stop();}},33);
 }
 </script>
 </body>
