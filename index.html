@@ -38,7 +38,7 @@ button{padding:13px 22px;border:none;border-radius:20px;background:#ff2e7d;color
 <button onclick="page('home')" style="background:#2563eb">← Back</button><h2>Video Text</h2>
 <div class="box"><video id="v" controls playsinline></video><div id="cap"></div></div>
 <input type="file" accept="video/*" onchange="loadVideo(this)">
-<div id="txt">Video podu da, 5 sec la text varum da...</div>
+<div id="txt">Video podu da, thana text varum da...</div>
 </div>
 
 <div class="nav">
@@ -50,40 +50,44 @@ button{padding:13px 22px;border:none;border-radius:20px;background:#ff2e7d;color
 <script>
 function page(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));document.getElementById(id).classList.add('show')}
 let words=[];
-async function transcribe(file){
-document.getElementById('txt').innerText='⚡ Fast ah padikuren da... 5 sec wait pannu da';
+window.loadVideo=async function(inp){
+let file=inp.files[0];
+document.getElementById('v').src=URL.createObjectURL(file);
+document.getElementById('cap').innerHTML='';
+words=[];
+document.getElementById('txt').innerText='⏳ Loading da... first time konjam wait pannu da';
 try{
-let res=await fetch('https://api-inference.huggingface.co/models/openai/whisper-small',{
-method:'POST',
-headers:{'Content-Type':file.type||'video/mp4'},
-body:file
-});
-let out=await res.json();
-if(out.error) throw out.error;
-let fullText=out.text||'';
-words=fullText.trim().split(/\s+/).filter(Boolean).map((w,i)=>({text:' '+w,timestamp:[i*0.4,(i+1)*0.4]}));
-document.getElementById('txt').innerText='✅ Ready da, video play pannu da';
+if(!window.transcriber){
+let m=await import('https://cdn.jsdelivr.net/npm/@xenova/transformers@2.17.2');
+window.transcriber=await m.pipeline('automatic-speech-recognition','Xenova/whisper-tiny');
+}
+document.getElementById('txt').innerText='⚡ Padikuren da...';
+let ctx=new AudioContext({sampleRate:16000});
+let audio=await ctx.decodeAudioData(await file.arrayBuffer());
+let full=audio.getChannelData(0);
 let v=document.getElementById('v'); v.play();
 v.ontimeupdate=e=>{
-let t=e.target.currentTime;
-let html='';
+let t=e.target.currentTime; let html='';
 words.forEach(x=>{
 if(x.timestamp[0]<=t){
 let now=t>=x.timestamp[0] && t<=x.timestamp[1];
 html+= now?`<span style="color:yellow">${x.text}</span>`:`<span>${x.text}</span>`;
-}
-});
+}});
 document.getElementById('cap').innerHTML=html.toUpperCase();
 };
+let chunkSize=16000*10, offset=0, time=0;
+while(offset<full.length){
+let chunk=full.slice(offset,offset+chunkSize);
+let out=await window.transcriber(chunk,{language:'ta',task:'transcribe',return_timestamps:'word'});
+(out.chunks||[]).forEach(c=>words.push({text:c.text,timestamp:[c.timestamp[0]+time,(c.timestamp[1]||c.timestamp[0]+0.5)+time]}));
+offset+=chunkSize; time+=10;
+document.getElementById('txt').innerText='🎧 Padichuten da... adutha part padikuren da';
+}
+document.getElementById('txt').innerText='✅ Full text ready da, video play pannu da';
 }catch(e){
-document.getElementById('txt').innerText='❌ Server busy da, oru nimisham kalichu thirumba video podu da';
+document.getElementById('txt').innerText='❌ Error da: '+e.message;
 console.log(e);
 }
-}
-window.loadVideo=function(inp){
-document.getElementById('v').src=URL.createObjectURL(inp.files[0]);
-document.getElementById('cap').innerHTML='';
-transcribe(inp.files[0]);
 };
 </script>
 </body>
