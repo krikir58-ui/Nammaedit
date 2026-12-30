@@ -90,3 +90,4 @@
 #clipTools .c{background:#1c1c1e !important;border:1px solid #333 !important;width:44px !important;height:44px !important;border-radius:12px !important;color:#fff !important}
 #clipTools .c svg{width:25px !important;height:25px !important;stroke-width:2.4 !important}
 .fpTop .x svg{width:22px !important;height:22px !important;stroke-width:2.4 !important}
+.pixoroTools{display:flex;gap:6px}.pixoroTools>div{display:flex;flex-direction:column;align-items:center;color:#fff}.pixoroTools .c{display:grid;place-items:center;color:#fff}
